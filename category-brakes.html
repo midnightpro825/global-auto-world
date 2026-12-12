@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brake Systems | Global Auto World</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">GLOBAL <span>AUTO WORLD</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Catalog</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Category Header & Description -->
+    <div class="section-title" style="padding-bottom:20px;">
+        <h2>Premium <span>Brake Systems</span></h2>
+        <p style="max-width:800px; margin:20px auto; color:#aaa; font-size:1.1rem; line-height:1.8;">Your safety on the road depends entirely on your braking system. At Global Auto World, we stock only the highest quality brake components. From Brembo ceramic pads that reduce dust and noise, to precision-machined rotors that prevent warping under heavy loads. We also supply premium DOT 4 brake fluids and ABS sensors to ensure your vehicle stops exactly when you need it to.</p>
+        <a href="shop.html" style="color:#eab308; font-size:0.9rem;">&larr; Back to Full Catalog</a>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="shop-grid" id="shopGrid"></div>
+
+    <footer>
+        <p>&copy; 2025 Global Auto World Service Plus. All rights reserved.</p>
+    </footer>
+
+    <a href="https://wa.me/260979466320" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+    <script src="js/data.js"></script>
+    <script>
+        const grid = document.getElementById('shopGrid');
+        
+        // Filter the global products array to only show this category
+        const categoryProducts = products.filter(p => p.category === "Brakes");
+
+        categoryProducts.forEach(p => {
+            grid.innerHTML += 
+                <div class="text-product-card">
+                    <h3></h3>
+                    <div class="price">K </div>
+                    <p></p>
+                    <a href="product.html?id=" class="btn" style="width:100%; text-align:center;">View Details</a>
+                </div>;
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Auto World | Premium Auto Care</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">GLOBAL <span>AUTO WORLD</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Spare Parts</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- CINEMATIC VIDEO HERO -->
+    <section class="hero" style="background-image: url('images/banner-hero.jpg'); background-size: cover; background-position: center;">
+        <div class="overlay" style="background: rgba(0,0,0,0.7); position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <h1>PRECISION. <span>POWER.</span> PERFECTION.</h1>
+            <p>Zambia's premier destination for luxury auto repair and genuine spare parts.</p>
+            <a href="shop.html" class="btn">Shop Spare Parts</a>
+            <a href="https://wa.me/260979466320" class="btn btn-outline" style="margin-left:15px;" target="_blank">Book a Service</a>
+        </div>
+    </section>
+
+    <!-- SERVICES (Clean, matching images from Unsplash) -->
+    <div class="section-title">
+        <h2>Our <span>Expertise</span></h2>
+        <p>Uncompromising quality for every vehicle.</p>
+    </div>
+    <div class="services-grid">
+        <a href="engine.html" class="service-card">
+            <div class="icon">🔧</div>
+            <h3>Engine Diagnostics</h3>
+            <p>Advanced computer scanning and precision engine tuning.</p>
+        </a>
+        <a href="brakes.html" class="service-card">
+            <div class="icon">🛞</div>
+            <h3>Brake & Suspension</h3>
+            <p>Premium stopping power and smooth suspension repair.</p>
+        </a>
+        <a href="electrical.html" class="service-card">
+            <div class="icon">🔋</div>
+            <h3>Auto Electrical</h3>
+            <p>Batteries, alternators, and complex wiring solutions.</p>
+        </a>
+        <a href="bodywork.html" class="service-card">
+            <div class="icon">🚗</div>
+            <h3>Bodywork & Panels</h3>
+            <p>Flawless dent removal and factory-match spray painting.</p>
+        </a>
+    </div>
+
+        <!-- PREMIUM GALLERY -->
+    <div class="section-title">
+        <h2>Technical <span>Excellence</span></h2>
+        <p>Deep knowledge of every component in your vehicle.</p>
+    </div>
+    <div class="gallery">
+        <div class="gallery-item"><img src="images/full-engine-layout.jpg" alt="Engine"><div class="caption">Full Engine Layout</div></div>
+        <div class="gallery-item"><img src="images/complete-suspension.jpg" alt="Suspension"><div class="caption">Complete Suspension</div></div>
+        <div class="gallery-item"><img src="images/ABS-system.jpg" alt="ABS"><div class="caption">ABS System</div></div>
+        <div class="gallery-item"><img src="images/throttle-body.jpg" alt="Throttle"><div class="caption">Throttle Body</div></div>
+        <div class="gallery-item"><img src="images/sensors.jpg" alt="Sensors"><div class="caption">Precision Sensors</div></div>
+        <div class="gallery-item"><img src="images/vvti-egine-vs-vtec-engine.jpg" alt="Engines"><div class="caption">VVT-i vs VTEC</div></div>
+    </div>
+    
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" style="background:#080808;">
+        <div class="section-title">
+            <h2>Client <span>Reviews</span></h2>
+        </div>
+        <div class="testimonial-grid" id="testimonialGrid"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Global Auto World Service Plus. All rights reserved.</p>
+        <p>Follow us on <a href="https://www.facebook.com/share/18t27i284P/" target="_blank">Facebook</a></p>
+    </footer>
+
+    <a href="https://wa.me/260979466320" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+    <script src="js/data.js"></script>
+    <script>
+        const tg = document.getElementById('testimonialGrid');
+        testimonials.forEach(t => {
+            tg.innerHTML += `
+                <div class="testimonial-card">
+                    <div class="stars">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</div>
+                    <p>"${t.text}"</p>
+                    <div class="author">
+                        <div style="width:50px; height:50px; border-radius:50%; background:#eab308; color:#000; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.2rem;">${t.name.charAt(0)}</div>
+                        <div><strong>${t.name}</strong><span style="color:#888;">${t.role}</span></div>
+                    </div>
+                </div>`;
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

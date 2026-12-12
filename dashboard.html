@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | Global Auto World Service Plus</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">GLOBAL <span>AUTO WORLD</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Spare Parts</a></li>
+            <li><a href="#" id="logoutLink">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="section-title">
+        <h2>Welcome, <span id="userName"></span></h2>
+        <p>Your order history</p>
+    </div>
+    <div id="orderList" style="max-width:800px; margin:0 auto 80px; padding:0 30px;"></div>
+
+    <footer>
+        <p>&copy; 2025 Global Auto World Service Plus. All rights reserved.</p>
+    </footer>
+
+    <a href="https://wa.me/260979466320" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+    <script>
+        const user = localStorage.getItem('loggedInUser');
+        if (!user) { alert('Please login first.'); window.location.href = 'login.html'; }
+        else {
+            const u = JSON.parse(user);
+            document.getElementById('userName').textContent = u.name || u.email;
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const list = document.getElementById('orderList');
+            if (orders.length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:#999;">No orders yet. <a href="shop.html">Go shopping &rarr;</a></p>';
+            } else {
+                orders.forEach(o => {
+                    list.innerHTML += `<div class="service-card" style="margin-bottom:15px;">
+                        <h3>${o.part}</h3>
+                        <p style="color:#f5a623;font-weight:700;">K${o.price}</p>
+                        <p style="color:#777;font-size:0.85rem;">${o.date}</p>
+                    </div>`;
+                });
+            }
+        }
+        document.getElementById('logoutLink').addEventListener('click', e => {
+            e.preventDefault(); localStorage.removeItem('loggedInUser'); window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
+

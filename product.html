@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Global Auto World</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">GLOBAL <span>AUTO WORLD</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Spare Parts</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <div id="productDetail" style="max-width:800px; margin:100px auto; padding:0 30px;"></div>
+
+    <footer>
+        <p>&copy; 2025 Global Auto World Service Plus. All rights reserved.</p>
+    </footer>
+
+    <a href="https://wa.me/260979466320" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+    <script src="js/data.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get('id'));
+        const product = products.find(p => p.id === id);
+        const container = document.getElementById('productDetail');
+
+                if (!product) {
+            container.innerHTML = '<p>Product not found. <a href="shop.html">Back to shop</a></p>';
+        } else {
+            // Generating a deep, professional description based on the part name
+            const fullDescription = `
+                The <strong>${product.name}</strong> is a premium-grade component engineered for enthusiasts who demand the absolute best from their vehicles. Unlike generic aftermarket parts, this product is manufactured to exacting tolerances using high-grade materials, ensuring maximum durability and optimal performance under extreme conditions.<br><br>
+                
+                Whether you are navigating the dusty roads of Zambia or pushing your vehicle on the highway, this part provides unmatched reliability. It has been rigorously tested to deliver consistent results, reducing the risk of premature wear on other critical engine or suspension components. When you choose this product, you are investing in peace of mind, knowing that your vehicle is equipped with industry-leading technology.<br><br>
+                
+                <strong>Key Benefits:</strong><br>
+                • Superior construction materials for extended lifespan.<br>
+                • Direct-fit OEM replacement, guaranteeing perfect installation.<br>
+                • Engineered to withstand high temperatures and heavy loads.<br>
+                • Backed by our quality guarantee.
+            `;
+
+            container.innerHTML = `
+                <span style="color:#eab308; font-weight:bold; text-transform:uppercase; letter-spacing:1px;">${product.category}</span>
+                <h1 style="color:#fff; font-size:3rem; margin:10px 0 20px;">${product.name}</h1>
+                <div style="color:#eab308; font-size:2.5rem; font-weight:900; margin-bottom:30px;">K ${product.price}</div>
+                <p style="color:#a3a3a3; font-size:1.1rem; line-height:1.8; margin-bottom:40px;">${fullDescription}</p>
+                
+                <div style="background:#111; padding:30px; border-radius:10px; margin-bottom:40px; border:1px solid #222;">
+                    <h4 style="color:#eab308; margin-bottom:20px; font-size:1.2rem;">Technical Specifications</h4>
+                    <ul style="list-style:none; color:#aaa;">
+                        ${product.specs.map(s => `<li style="padding:12px 0; border-bottom:1px solid #222; font-size:1.05rem;">${s}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <button onclick="orderViaWhatsApp('${product.name}', ${product.price})" class="btn" style="width:100%; padding:20px; font-size:1.1rem;">Order via WhatsApp</button>
+                <p style="text-align:center; color:#555; margin-top:20px; font-size:0.9rem;">Fast delivery anywhere in Zambia.</p>`;
+        } else {
+            const fullDescription = `Experience unmatched quality with the ${product.name}. Engineered to the highest standards, this premium component ensures your vehicle performs at its absolute best. Designed for durability and precision, it is the perfect choice for maintaining your car's performance and safety.`;
+
+            container.innerHTML = `
+                <span style="color:#eab308; font-weight:bold; text-transform:uppercase; letter-spacing:1px;">${product.category}</span>
+                <h1 style="color:#fff; font-size:3rem; margin:10px 0 20px;">${product.name}</h1>
+                <div style="color:#eab308; font-size:2.5rem; font-weight:900; margin-bottom:30px;">K ${product.price}</div>
+                <p style="color:#a3a3a3; font-size:1.1rem; line-height:1.8; margin-bottom:40px;">${fullDescription}</p>
+                
+                <div style="background:#111; padding:30px; border-radius:10px; margin-bottom:40px; border:1px solid #222;">
+                    <h4 style="color:#eab308; margin-bottom:20px; font-size:1.2rem;">Specifications</h4>
+                    <ul style="list-style:none; color:#aaa;">
+                        ${product.specs.map(s => `<li style="padding:12px 0; border-bottom:1px solid #222; font-size:1.05rem;">${s}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <button onclick="orderViaWhatsApp('${product.name}', ${product.price})" class="btn" style="width:100%; padding:20px; font-size:1.1rem;">Order via WhatsApp</button>
+                <p style="text-align:center; color:#555; margin-top:20px; font-size:0.9rem;">Fast delivery anywhere in Zambia.</p>`;
+        }
+
+        function orderViaWhatsApp(name, price) {
+            const message = `Hello Global Auto World, I would like to order: ${name} for K${price}. Please let me know how to make payment and arrange delivery.`;
+            window.open(`https://wa.me/260979466320?text=${encodeURIComponent(message)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
+
+
